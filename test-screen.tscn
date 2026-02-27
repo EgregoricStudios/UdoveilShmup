@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bu1l5vvijlf0y"]
+
+[ext_resource type="PackedScene" uid="uid://dy8hi1nqtk004" path="res://player.tscn" id="1_bqkeg"]
+[ext_resource type="PackedScene" uid="uid://bb1bt3w5ea61w" path="res://base-enemy.tscn" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://b2vhowligr51s" path="res://test-screen.gd" id="2_epypp"]
+
+[sub_resource type="Curve2D" id="Curve2D_epypp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0)
+}
+point_count = 3
+
+[node name="Node2D" type="Node2D" unique_id=2111618572]
+
+[node name="Player" parent="." unique_id=1762669469 instance=ExtResource("1_bqkeg")]
+position = Vector2(281, 544)
+
+[node name="Baseenemy" parent="." unique_id=432894058 instance=ExtResource("2_0e48y")]
+position = Vector2(211, 76)
+rotation = -3.1415925
+
+[node name="Node2D" type="Node2D" parent="." unique_id=889657860]
+script = ExtResource("2_epypp")
+
+[node name="mobpath" type="Path2D" parent="." unique_id=1288285552]
+curve = SubResource("Curve2D_epypp")
+
+[node name="mobspawnlocation" type="PathFollow2D" parent="mobpath" unique_id=622177524]
+position = Vector2(480, 0)
+rotation = 3.1415927

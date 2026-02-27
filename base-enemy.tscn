@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://bb1bt3w5ea61w"]
+
+[ext_resource type="Script" uid="uid://inee18e8b72c" path="res://base-enemy.gd" id="1_vwyl2"]
+[ext_resource type="Texture2D" uid="uid://1eaa6vcy2g1g" path="res://kyla-kite.png" id="2_54lkg"]
+[ext_resource type="FontFile" uid="uid://ct8h0rf7roxu7" path="res://unifont-magenta.png" id="3_0ugjn"]
+[ext_resource type="Script" uid="uid://4pjwvxnlgt37" path="res://shooter_1.gd" id="4_vriug"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nehfn"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(0, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj6we"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(16, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wejq"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(32, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30yhh"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(48, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6evwq"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(64, 17, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lptwt"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anp8d"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v760j"]
+atlas = ExtResource("2_54lkg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rtp30"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nehfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oj6we")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wejq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30yhh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6evwq")
+}],
+"loop": false,
+"name": &"kill",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lptwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_anp8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v760j")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3quob"]
+
+[sub_resource type="FontFile" id="FontFile_bn1tn"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="Theme" id="Theme_q34pq"]
+default_font = SubResource("FontFile_bn1tn")
+
+[sub_resource type="LabelSettings" id="LabelSettings_rndsc"]
+font = ExtResource("3_0ugjn")
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(-1.88, -6)
+
+[node name="Baseenemy" type="CharacterBody2D" unique_id=2129738187]
+rotation = 3.1415927
+scale = Vector2(4, 4)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_vwyl2")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=241995479]
+position = Vector2(-5, -5)
+polygon = PackedVector2Array(-2, 1, -1, -2, 0, -3, 10, -3, 11, -2, 12, 1, 12, 4, 9, 13, 1, 13, -2, 4)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=798250680]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rtp30")
+animation = &"move"
+
+[node name="healthlabel" type="Label" parent="." unique_id=2100042833]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_3quob")
+offset_left = -6.999998
+offset_top = 10.000001
+offset_right = 33.0
+offset_bottom = 26.0
+scale = Vector2(0.38, 0.175)
+theme = SubResource("Theme_q34pq")
+text = "|||||||||||||||"
+label_settings = SubResource("LabelSettings_rndsc")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="shooter1" type="Node2D" parent="." unique_id=2067659653]
+position = Vector2(4.999999, -8.000001)
+script = ExtResource("4_vriug")
+
+[node name="shooter2" type="Node2D" parent="." unique_id=1599848395]
+position = Vector2(-5.000001, -7.999999)
+script = ExtResource("4_vriug")
